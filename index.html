@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Ridho Emeraldy | Portfolio Siswa PPLG</title>
+<meta name="description" content="Portfolio Nova Ridho Emeraldy, siswa kelas X PPLG SMKN 2 Banjarmasin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. TOKEN WARNA & DASAR ===== */
+:root{
+  --bg:#080b14; --card:#111827; --accent:#22c55e; --text:#f5f7ff; --muted:#9ba8bd;
+  --line:rgba(34,197,94,.18); --glow:0 0 22px rgba(34,197,94,.35);
+  --nav:rgba(8,11,20,.85);
+}
+[data-theme="light"]{
+  --bg:#eef8f1; --card:#ffffff; --accent:#15803d; --text:#0b1424; --muted:#52627a;
+  --line:rgba(21,128,61,.25); --glow:0 0 18px rgba(21,128,61,.25); --nav:rgba(238,248,241,.88);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;transition:background .4s,color .4s}
+img,svg,iframe{max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:90px 0}
+h1,h2,h3{line-height:1.25}
+.title{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:10px}
+.sub{color:var(--muted);max-width:620px;margin-bottom:40px}
+.muted{color:var(--muted)}
+
+/* ===== 2. TOMBOL & KARTU ===== */
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;border:1.5px solid var(--accent);font-weight:500;cursor:pointer;font-family:inherit;font-size:.95rem;background:transparent;color:var(--text);transition:.3s}
+.btn.primary{background:var(--accent);color:#04121c}
+.btn:hover{box-shadow:var(--glow);transform:translateY(-3px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.35s}
+.card:hover{border-color:var(--accent);box-shadow:var(--glow);transform:translateY(-4px)}
+
+/* ===== 3. NAVBAR ===== */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.links{display:flex;gap:22px;list-style:none;align-items:center}
+.links a{font-size:.88rem;color:var(--muted);transition:.3s;padding:4px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.active{color:var(--accent);border-color:var(--accent)}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:1.05rem;transition:.3s}
+.icon-btn:hover{box-shadow:var(--glow);border-color:var(--accent)}
+.burger{display:none}
+
+/* ===== 4. HOME ===== */
+#home{min-height:100vh;display:flex;align-items:center;padding-top:110px;position:relative}
+#home::before{content:"";position:absolute;width:520px;height:520px;max-width:100%;right:-6%;top:12%;background:radial-gradient(circle,rgba(34,197,94,.2),transparent 65%);pointer-events:none}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.badge{display:inline-block;padding:6px 16px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:.82rem;margin-bottom:18px;background:var(--card)}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(2rem,5.5vw,3.5rem);margin-bottom:14px}
+.typed{color:var(--accent);font-weight:500;min-height:1.7em;margin-bottom:12px}
+.typed::after{content:"|";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--muted);max-width:520px;margin-bottom:28px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.avatar{display:grid;place-items:center}
+.avatar img{width:min(340px,80%);aspect-ratio:1;object-fit:cover;border:4px solid var(--accent);border-radius:50%;filter:drop-shadow(0 0 28px rgba(34,197,94,.4));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+
+/* ===== 5. ABOUT ===== */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+.about p+p{margin-top:14px}
+.facts{display:grid;gap:14px;align-content:start}
+.facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:10px;font-size:.92rem}
+.facts span:first-child{color:var(--muted)}
+.facts span:last-child{text-align:right}
+
+/* ===== 6. SKILLS ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.skill h3{display:flex;justify-content:space-between;font-size:1rem;margin-bottom:4px}
+.skill h3 em{font-style:normal;font-size:.78rem;color:var(--accent);font-weight:400}
+.skill small{color:var(--muted);display:block;margin-bottom:12px}
+.bar{height:8px;border-radius:99px;background:rgba(155,168,189,.2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#15803d,var(--accent));box-shadow:var(--glow);transition:width 1.3s ease}
+.note{margin-top:22px;color:var(--muted);font-size:.85rem}
+
+/* ===== 7. PROJECTS ===== */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{padding:8px 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-family:inherit;transition:.3s}
+.filters button:hover,.filters button.active{color:#04121c;background:var(--accent);border-color:var(--accent);box-shadow:var(--glow)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.project{display:flex;flex-direction:column;gap:12px;padding:0;overflow:hidden}
+.project .body{padding:0 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.thumb{aspect-ratio:16/10;background:#000;border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--muted);text-align:center;padding:14px}
+.thumb iframe{width:100%;height:100%;border:0}
+.thumb.web{background:linear-gradient(135deg,#0a2015,#073d27);color:var(--accent);font-family:'Orbitron',sans-serif}
+.thumb.empty{border-style:dashed;background:transparent}
+.tag{font-size:.74rem;padding:3px 12px;border-radius:99px;border:1px solid var(--line);color:var(--accent);display:inline-block;margin:0 6px 6px 0}
+.project.hide{display:none}
+.project.show{animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.project .actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.project .btn{padding:8px 18px;font-size:.85rem}
+
+/* ===== 8. PROJECT DETAILS ===== */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{padding:9px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-family:inherit;transition:.3s}
+.tabs button.active,.tabs button:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--glow)}
+.detail h3{color:var(--accent);font-size:1rem;margin-bottom:8px}
+.detail ul{padding-left:18px;color:var(--muted)}
+.detail p{color:var(--muted)}
+.detail-grid.fade{animation:pop .4s ease}
+
+/* ===== 9. EDUCATION & TIMELINE ===== */
+.edu{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.edu .ico{font-size:2.4rem;width:76px;height:76px;display:grid;place-items:center;border-radius:20px;background:rgba(34,197,94,.12);border:1px solid var(--line)}
+.timeline{position:relative;padding-left:34px;max-width:760px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),transparent)}
+.step{position:relative;margin-bottom:24px}
+.step::before{content:"";position:absolute;left:-33px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:var(--glow)}
+.step h3{font-size:1.02rem;margin-bottom:4px}
+.step span{font-size:.8rem;color:var(--accent)}
+
+/* ===== 10. CONTACT & FOOTER ===== */
+.contact{text-align:center}
+.contact .sub{margin-inline:auto}
+.contact .cta{justify-content:center}
+.placeholder{opacity:.65;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.88rem}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,40px);background:var(--card);border:1px solid var(--accent);padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.4s;z-index:99;box-shadow:var(--glow);width:max-content;max-width:90%;text-align:center;font-size:.9rem}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 11. SCROLL REVEAL ===== */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== 12. RESPONSIF ===== */
+@media(max-width:860px){
+  .burger{display:block}
+  .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 0;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.4s;z-index:-1}
+  .links.open{transform:none}
+  .hero,.about{grid-template-columns:1fr}
+  .avatar{order:-1}
+  .avatar img{width:200px}
+  #home{min-height:auto;padding-bottom:50px}
+  section{padding:64px 0}
+}
+@media(max-width:420px){.projects{grid-template-columns:1fr}.btn{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header>
+  <nav class="wrap nav" aria-label="Navigasi utama">
+    <ul class="links" id="links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#details">Details</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;gap:10px">
+      <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">☀</button>
+      <button class="icon-btn burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ===== 1. HOME ===== -->
+<section id="home">
+  <div class="wrap hero">
+    <div>
+      <span class="badge">Siswa Kelas X PPLG · SMKN 2 Banjarmasin</span>
+      <h1>Nova Ridho Emeraldy</h1>
+      <div class="typed" id="typed" aria-live="off"></div>
+      <p>Halo! Aku siswa PPLG yang sedang belajar membangun website dan game dari nol. Di sini aku mendokumentasikan proses belajar dan karya-karyaku.</p>
+      <div class="cta">
+        <a href="#projects" class="btn primary">Explore Projects</a>
+        <a href="#contact" class="btn">Contact Me</a>
+      </div>
+    </div>
+    <div class="avatar">
+      <img src="foto-nova.jpeg.jpeg" alt="Foto Nova Ridho Emeraldy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. ABOUT ===== -->
+<section id="about">
+  <div class="wrap">
+    <h2 class="title reveal">About Me</h2>
+    <p class="sub reveal">Sedikit cerita tentang siapa aku dan arah belajarku.</p>
+    <div class="about">
+      <div class="card reveal">
+        <p>Aku Nova Ridho Emeraldy, siswa kelas X jurusan Pengembangan Perangkat Lunak dan Gim di SMKN 2 Banjarmasin. Aku suka melihat ide berubah menjadi sesuatu yang bisa dicoba orang lain, entah itu halaman web atau game sederhana.</p>
+        <p>Saat ini aku masih di tahap belajar dasar: menulis kode, membuat kesalahan, lalu memperbaikinya. Aku tertarik pada web development dan game development, dan ingin tumbuh menjadi junior programmer yang rapi dan mau terus belajar.</p>
+        <p>Tujuanku sederhana: membuat proyek yang makin hari makin baik, dan belajar bekerja sama dengan tim.</p>
+      </div>
+      <div class="card facts reveal">
+        <div><span>Nama</span><span>Nova Ridho Emeraldy</span></div>
+        <div><span>Status</span><span>Siswa kelas X PPLG</span></div>
+        <div><span>Sekolah</span><span>SMKN 2 Banjarmasin</span></div>
+        <div><span>Minat</span><span>Web, Game, Junior Programmer</span></div>
+        <div><span>Sedang belajar</span><span>HTML, CSS, JavaScript, Python</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. SKILLS ===== -->
+<section id="skills">
+  <div class="wrap">
+    <h2 class="title reveal">Skills</h2>
+    <p class="sub reveal">Level di bawah adalah perkiraan jujur dari kemampuanku saat ini. Semuanya masih berkembang.</p>
+    <div class="grid" id="skillGrid"><!-- diisi oleh JavaScript (lihat array SKILLS) --></div>
+  </div>
+</section>
+
+<!-- ===== 4. PROJECTS ===== -->
+<section id="projects">
+  <div class="wrap">
+    <h2 class="title reveal">My Projects</h2>
+    <p class="sub reveal">Karya yang sudah saya buat selama belajar di PPLG.</p>
+    <div class="filters reveal" role="group" aria-label="Filter proyek">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="game">Game</button>
+      <button data-filter="web">Web</button>
+      <button data-filter="other">Other</button>
+    </div>
+    <div class="projects">
+      <!-- Proyek 1: Scratch (bisa dimainkan langsung) -->
+      <article class="card project" data-cat="game">
+        <div class="thumb">
+          <iframe src="https://scratch.mit.edu/projects/1445228595/embed" title="Ayo Mengenal Huruf ABC (Scratch)" loading="lazy" allowtransparency="true" allowfullscreen></iframe>
+        </div>
+        <div class="body">
+          <h3>Ayo Mengenal Huruf ABC</h3>
+          <div><span class="tag">Game</span><span class="tag">Scratch</span></div>
+          <p class="muted">Game edukasi interaktif untuk mengenal huruf alfabet. Mainkan langsung di sini.</p>
+          <div class="actions">
+            <button class="btn primary" data-detail="abc">Lihat Detail</button>
+            <a class="btn" href="https://scratch.mit.edu/projects/1445228595/" target="_blank" rel="noopener">Buka di Scratch</a>
+          </div>
+        </div>
+      </article>
+      <!-- Proyek 2: Portfolio -->
+      <article class="card project" data-cat="web">
+        <div class="thumb web">&lt;Portfolio /&gt;</div>
+        <div class="body">
+          <h3>Personal Portfolio Website</h3>
+          <div><span class="tag">Web</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <p class="muted">Website yang sedang kamu lihat ini: tempat memperkenalkan diri dan mendokumentasikan karya.</p>
+          <div class="actions"><button class="btn primary" data-detail="portfolio">Lihat Detail</button></div>
+        </div>
+      </article>
+      <!-- Proyek 3: Slot kosong. Salin blok <article> ini untuk menambah proyek baru -->
+      <article class="card project placeholder" data-cat="other">
+        <div class="thumb empty">Slot proyek berikutnya</div>
+        <div class="body">
+          <h3>Coming Soon</h3>
+          <div><span class="tag">Other</span></div>
+          <p class="muted">Tempat untuk proyek selanjutnya. Akan diisi setelah proyek selesai dibuat.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. PROJECT DETAILS ===== -->
+<section id="details">
+  <div class="wrap">
+    <h2 class="title reveal">Project Details</h2>
+    <p class="sub reveal">Pilih proyek untuk membaca proses di baliknya.</p>
+    <div class="tabs reveal" id="tabs"></div>
+    <div class="grid detail-grid" id="detailGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 6. EDUCATION ===== -->
+<section id="education">
+  <div class="wrap">
+    <h2 class="title reveal">Education</h2>
+    <div class="card edu reveal">
+      <div class="ico">🎓</div>
+      <div>
+        <h3>SMKN 2 Banjarmasin</h3>
+        <p class="muted">Program Keahlian Pengembangan Perangkat Lunak dan Gim (PPLG)</p>
+        <p class="tag" style="margin-top:8px">Siswa Kelas X</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. LEARNING JOURNEY ===== -->
+<section id="journey">
+  <div class="wrap">
+    <h2 class="title reveal">My Learning Journey</h2>
+    <p class="sub reveal">Perjalanan belajarku selama kelas X. Ubah isinya sesuai pengalaman nyata.</p>
+    <div class="timeline">
+      <div class="step card reveal"><span>Tahap 1</span><h3>Mengenal dunia PPLG</h3><p class="muted">Belajar dasar logika pemrograman dan cara berpikir komputasional.</p></div>
+      <div class="step card reveal"><span>Tahap 2</span><h3>Belajar lewat Scratch</h3><p class="muted">Latihan membuat alur program dengan blok, lalu membuat game Ayo Mengenal Huruf ABC.</p></div>
+      <div class="step card reveal"><span>Tahap 3</span><h3>Dasar web: HTML, CSS, JavaScript</h3><p class="muted">Latihan membuat struktur halaman, mengatur tampilan, dan menambah interaksi.</p></div>
+      <div class="step card reveal"><span>Tahap 4</span><h3>Membuat portfolio pribadi</h3><p class="muted">Menggabungkan semua yang dipelajari ke dalam satu website.</p></div>
+      <div class="step card reveal placeholder"><span>Selanjutnya</span><h3>Belajar Python dan proyek berikutnya</h3><p class="muted">Bagian ini akan diperbarui seiring perkembangan belajarku.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. CONTACT ===== -->
+<section id="contact">
+  <div class="wrap contact">
+    <h2 class="title reveal">Contact</h2>
+    <p class="sub reveal">Mau berdiskusi, memberi saran, atau sekadar menyapa? Hubungi aku lewat tombol di bawah.</p>
+    <div class="cta reveal">
+      <a class="btn primary" id="igBtn" href="#contact" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn placeholder" id="ghBtn" href="#contact" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn placeholder" id="mailBtn" href="#contact">Email</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== 9. FOOTER ===== -->
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Nova Ridho Emeraldy. All rights reserved.</span>
+    <button class="btn" id="toTop">Kembali ke atas ↑</button>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== KONFIGURASI: isi sendiri di sini ===== */
+const LINKS = {
+  instagram: "",   // contoh: "https://instagram.com/usernamekamu"
+  github:    "",   // contoh: "https://github.com/usernamekamu"
+  email:     "novaridho10@gmail.com"
+};
+
+/* Level skill (0-100). Angka dibuat realistis untuk siswa kelas X */
+const SKILLS = [
+  {n:"HTML", lv:60, l:"Cukup nyaman", d:"Menyusun struktur halaman"},
+  {n:"CSS", lv:50, l:"Berkembang", d:"Layout, warna, dan responsif dasar"},
+  {n:"JavaScript", lv:35, l:"Pemula", d:"Interaksi sederhana di halaman"},
+  {n:"Python", lv:30, l:"Pemula", d:"Masih mempelajari dasar sintaks"},
+  {n:"Scratch", lv:75, l:"Cukup baik", d:"Membuat game dan animasi blok"},
+  {n:"Game Design", lv:40, l:"Berkembang", d:"Merancang alur dan fitur game"},
+  {n:"Problem Solving", lv:50, l:"Berkembang", d:"Mencari dan memperbaiki error"},
+  {n:"Teamwork", lv:70, l:"Baik", d:"Berbagi tugas dan berdiskusi"}
+];
+
+/* Data detail proyek */
+const DETAILS = {
+  abc: {name:"Ayo Mengenal Huruf ABC", data:[
+    ["Latar belakang","Huruf alfabet adalah dasar belajar membaca. Proyek ini dibuat untuk mencoba membuat media belajar yang menyenangkan."],
+    ["Tujuan","Membantu pengguna, terutama anak-anak, mengenal huruf ABC melalui permainan interaktif."],
+    ["Teknologi","Scratch (platform pemrograman visual berbasis blok)."],
+    ["Proses pengerjaan","Merancang ide, menyiapkan tampilan, menyusun blok program, lalu menguji dan memperbaiki game."],
+    ["Fitur utama","Game interaktif yang bisa dimainkan langsung di website lewat embed Scratch."],
+    ["Tantangan","Menyusun variabel, memperbaiki switch costume, dan membuat tombol mute/unmute,"],
+    ["Pembelajaran","Belajar alur logika program, event, dan pentingnya menguji proyek berulang kali."],
+    ["Kontribusi pembuat","Nova Ridho Emeraldy."]
+  ]},
+  portfolio: {name:"Personal Portfolio Website", data:[
+    ["Latar belakang","Butuh tempat untuk memperkenalkan diri dan mengumpulkan karya selama belajar di PPLG."],
+    ["Tujuan","Menampilkan profil, kemampuan, proyek, dan perjalanan belajar dalam satu website."],
+    ["Teknologi","HTML, CSS, dan JavaScript murni dalam satu file index.html."],
+    ["Proses pengerjaan","Menyusun struktur halaman, mendesain tema, lalu menambah fitur interaktif."],
+    ["Fitur utama","Dark/light mode, navbar responsif, filter proyek, animasi scroll, dan embed game Scratch."],
+    ["Tantangan","[Mendesain web agar kelihatan menarik, memperbaiki apabila ada kodingan yang eror.]"],
+    ["Pembelajaran","Memahami struktur halaman, styling responsif, dan manipulasi elemen dengan JavaScript."]
+  ]}
+};
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+/* Toast kecil untuk pemberitahuan */
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2800);
+}
+
+/* ===== Tema gelap / terang ===== */
+const root = document.documentElement, themeBtn = $("#themeBtn");
+function setTheme(t){
+  root.dataset.theme = t; themeBtn.textContent = t === "dark" ? "☀" : "☾";
+  try{ localStorage.setItem("theme", t); }catch(e){}
+}
+let saved = null; try{ saved = localStorage.getItem("theme"); }catch(e){}
+setTheme(saved || "dark");
+themeBtn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+
+/* ===== Hamburger menu ===== */
+const burger = $("#burger"), menu = $("#links");
+function closeMenu(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); burger.textContent = "☰"; }
+burger.onclick = () => {
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open); burger.textContent = open ? "✕" : "☰";
+};
+$$("#links a").forEach(a => a.addEventListener("click", closeMenu));
+
+/* ===== Efek mengetik di Home ===== */
+const roles = ["Junior Programmer", "Web Developer", "Game Developer "];
+let ri = 0, ci = 0, del = false;
+(function type(){
+  const w = roles[ri], el = $("#typed");
+  el.textContent = w.slice(0, ci);
+  if(!del && ci++ === w.length){ del = true; return setTimeout(type, 1500); }
+  if(del && --ci === 0){ del = false; ri = (ri + 1) % roles.length; }
+  setTimeout(type, del ? 35 : 75);
+})();
+
+/* ===== Render skills ===== */
+$("#skillGrid").innerHTML = SKILLS.map(s => `
+  <div class="card skill reveal">
+    <h3>${s.n}<em>${s.l}</em></h3><small>${s.d}</small>
+    <div class="bar" role="progressbar" aria-valuenow="${s.lv}" aria-valuemin="0" aria-valuemax="100" aria-label="${s.n}"><i data-w="${s.lv}"></i></div>
+  </div>`).join("");
+
+/* ===== Filter proyek ===== */
+$$(".filters button").forEach(b => b.onclick = () => {
+  $$(".filters button").forEach(x => x.classList.remove("active")); b.classList.add("active");
+  $$(".project").forEach(p => {
+    const ok = b.dataset.filter === "all" || p.dataset.cat === b.dataset.filter;
+    p.classList.toggle("hide", !ok);
+    p.classList.toggle("show", ok);
+  });
+});
+
+/* ===== Detail proyek (tab) ===== */
+function showDetail(key){
+  const d = DETAILS[key];
+  $$("#tabs button").forEach(t => t.classList.toggle("active", t.dataset.key === key));
+  const g = $("#detailGrid");
+  g.innerHTML = d.data.map(([h, t]) => `<div class="card detail"><h3>${h}</h3><p>${t}</p></div>`).join("");
+  g.classList.remove("fade"); void g.offsetWidth; g.classList.add("fade");
+}
+$("#tabs").innerHTML = Object.entries(DETAILS).map(([k, v]) => `<button data-key="${k}">${v.name}</button>`).join("");
+$$("#tabs button").forEach(b => b.onclick = () => showDetail(b.dataset.key));
+$$("[data-detail]").forEach(b => b.onclick = () => {
+  showDetail(b.dataset.detail);
+  $("#details").scrollIntoView({behavior:"smooth"});
+});
+showDetail("abc");
+
+/* ===== Tombol kontak (placeholder jika belum diisi) ===== */
+function bindLink(id, url, name, isMail){
+  const el = $(id);
+  if(url){
+    el.href = isMail ? "mailto:" + url : url; el.classList.remove("placeholder");
+  }else{
+    el.addEventListener("click", e => { e.preventDefault(); toast(name + " belum diisi. Edit objek LINKS di bagian JavaScript."); });
+  }
+}
+bindLink("#igBtn", "https://www.instagram.com/nopamausukses?cnvx=MTFxbG9vMDB4emd0dw", "Link Instagram");
+bindLink("#ghBtn", "https://github.com/Nova0411-xx/website-agensi", "Link GitHub");
+bindLink("#mailBtn", LINKS.email, "Email", true);
+
+/* ===== Kembali ke atas ===== */
+$("#toTop").onclick = () => window.scrollTo({top:0, behavior:"smooth"});
+
+/* ===== Scroll reveal + animasi bar skill ===== */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if(!e.isIntersecting) return;
+  e.target.classList.add("in");
+  const bar = $("i[data-w]", e.target);
+  if(bar) bar.style.width = bar.dataset.w + "%";
+  io.unobserve(e.target);
+}), {threshold:.15});
+$$(".reveal").forEach(el => io.observe(el));
+
+/* ===== Highlight menu aktif saat scroll ===== */
+const secs = $$("main section"), navLinks = $$("#links a");
+window.addEventListener("scroll", () => {
+  let cur = secs[0].id;
+  secs.forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+}, {passive:true});
+</script>
+</body>
+</html>
